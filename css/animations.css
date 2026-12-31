@@ -1,0 +1,40 @@
+@keyframes soft-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes gold-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 rgba(212, 175, 55, 0);
+  }
+  50% {
+    box-shadow: 0 0 24px rgba(212, 175, 55, 0.16);
+  }
+}
+.hero-content.is-visible .eyebrow {
+  animation: soft-rise 0.7s 0.05s both;
+}
+.hero-content.is-visible h1 {
+  animation: soft-rise 0.8s 0.15s both;
+}
+.hero-content.is-visible .hero-copy {
+  animation: soft-rise 0.8s 0.28s both;
+}
+.hero-content.is-visible .hero-actions {
+  animation: soft-rise 0.8s 0.4s both;
+}
+.button-gold:hover {
+  animation: gold-glow 1.2s ease-in-out infinite;
+}
+.collection-card {
+  transition: filter 0.35s;
+}
+.collection-card:hover {
+  filter: brightness(1.12);
+}

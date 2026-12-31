@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | Dambulu Furniture</title>
+  <link rel="icon" type="image/png" href="assets/logo/favicon.png">
+  <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/footer.css"><link rel="stylesheet" href="css/whatsapp.css">
+  <script src="js/config.js" defer></script><script src="js/script.js" defer></script><script src="js/whatsapp.js" defer></script><script src="js/footer.js" defer></script>
+</head>
+<body>
+  <main class="section-wrap policy-page">
+    <a class="brand" href="index.html" aria-label="Dambulu Furniture home"><img src="assets/logo/dambulu-logo.png" alt="Dambulu Furniture Luxury Logo" width="178" height="68"></a>
+    <p class="section-kicker">DEMONSTRATION CHECKOUT</p>
+    <h1>Order <em>Enquiry.</em></h1>
+    <div id="checkoutItems"></div>
+    <p>Verified prices, delivery charges and payment methods have not been configured. Submit an enquiry before making a purchase commitment.</p>
+  </main>
+  <footer class="site-footer"></footer>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      let cart = [];
+      try { cart = JSON.parse(localStorage.getItem('dambulu-cart') || '[]'); } catch {}
+      const target = document.getElementById('checkoutItems');
+      target.innerHTML = cart.length
+        ? cart.map((item, index) => `<article style="border-bottom:1px solid #ffffff18;padding:14px 0"><strong>${index + 1}. ${item}</strong><br><span style="color:#aaa49a">Quantity: 1 · Price on request</span></article>`).join('')
+        : '<p style="color:#aaa49a">Your bag is empty.</p>';
+    });
+  </script>
+</body>
+</html>
